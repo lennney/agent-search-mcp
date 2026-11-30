@@ -1,7 +1,7 @@
 {
   "name": "agent-search-mcp",
   "mcpName": "io.github.lennney/agent-search-mcp",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "description": "Free-first Chinese and English web search MCP using zero-key sources and inspectable evidence.",
   "type": "module",
   "main": "./dist/index.js",

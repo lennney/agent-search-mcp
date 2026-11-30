@@ -1434,7 +1434,7 @@ export function setupFreeSearchTool(
         limit: z.number().int().min(1).max(50).default(10).describe('Number of results to return (1-50). Default 10. Higher values increase token usage.'),
         engines: z.array(z.enum(SEARCH_PROVIDERS))
           .min(1)
-          .default(['exa_keyless'])
+          .optional()
           .describe('Search engines to use. Omit to let SEARCH_PROVIDER_MODE / PAID_ENGINE_ORDER decide ' +
             '(paid_first tries the first credentialed paid engine first, then exa_keyless). ' +
             'Free engines work without API keys. ' +

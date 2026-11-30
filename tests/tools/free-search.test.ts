@@ -376,7 +376,7 @@ describe('searchWithFallback — parallel', () => {
           expect(searchSogou).toHaveBeenCalled();
           expect(searchDuckDuckGo).not.toHaveBeenCalled();
         } else {
-          expect(searchDuckDuckGo).toHaveBeenCalled();
+          expect(searchExaKeyless).toHaveBeenCalled();
         }
       }
     } finally {
