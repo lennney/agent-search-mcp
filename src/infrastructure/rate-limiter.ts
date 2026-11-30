@@ -41,6 +41,7 @@ export class RateLimiter {
     tavily: 300,
     exa: 300,
     keenable: 300,
+    exa_keyless: 300,
     youcom: 500,
     tencent_wsa: 500,
     bocha: 500,

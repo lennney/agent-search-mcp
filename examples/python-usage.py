@@ -3,9 +3,11 @@ Agent Search MCP — Python usage example.
 
 Requires: pip install mcp
 """
+
 import asyncio
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+
 
 async def main():
     # Launch agent-search-mcp as a subprocess
@@ -25,8 +27,12 @@ async def main():
             # Search
             result = await session.call_tool(
                 "free_search",
-                arguments={"query": "Next.js 15 server components best practices", "limit": 5}
+                arguments={
+                    "query": "Next.js 15 server components best practices",
+                    "limit": 5,
+                },
             )
             print(f"\nSearch results:\n{result.content[0].text}")
+
 
 asyncio.run(main())

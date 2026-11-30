@@ -61,6 +61,7 @@ vi.mock('../../src/engines/duckduckgo.js', () => ({
 vi.mock('../../src/engines/sogou.js', () => ({ searchSogou: vi.fn() }));
 vi.mock('../../src/engines/bing.js', () => ({ searchBing: vi.fn() }));
 vi.mock('../../src/engines/baidu.js', () => ({ searchBaidu: vi.fn() }));
+vi.mock('../../src/engines/exa-keyless.js', () => ({ searchExaKeyless: vi.fn() }));
 vi.mock('../../src/engines/brave.js', () => ({
   BraveProvider: vi.fn(() => ({ search: vi.fn() })),
 }));
@@ -179,6 +180,7 @@ import { searchDuckDuckGo } from '../../src/engines/duckduckgo.js';
 import { searchSogou } from '../../src/engines/sogou.js';
 import { searchBing } from '../../src/engines/bing.js';
 import { searchBaidu } from '../../src/engines/baidu.js';
+import { searchExaKeyless } from '../../src/engines/exa-keyless.js';
 import { searchWikipedia } from '../../src/engines/wikipedia.js';
 import { searchStartpage } from '../../src/engines/startpage.js';
 import { searchYandex } from '../../src/engines/yandex.js';
@@ -267,6 +269,7 @@ describe('searchWithFallback — parallel', () => {
     (searchSogou as any).mockResolvedValue(makeResults(3, 'sogou'));
     (searchBing as any).mockResolvedValue(makeResults(3, 'bing'));
     (searchBaidu as any).mockResolvedValue(makeResults(3, 'baidu'));
+    (searchExaKeyless as any).mockResolvedValue(makeResults(3, 'exa'));
     (searchTencentWsa as any).mockResolvedValue(makeResults(3, 'tencent_wsa'));
     (searchBocha as any).mockResolvedValue(makeResults(3, 'bocha'));
     (searchSerper as any).mockResolvedValue(makeResults(3, 'serper'));
@@ -276,8 +279,7 @@ describe('searchWithFallback — parallel', () => {
     const res = await searchWithFallback({ query: 'hello' });
     expect(res.query).toBe('hello');
     expect(res.meta.total).toBeGreaterThan(0);
-    expect(searchDuckDuckGo).toHaveBeenCalled();
-    expect(searchSogou).toHaveBeenCalled();
+    expect(searchExaKeyless).toHaveBeenCalled();
   });
 
   it('does not spend paid credentials in the default free_first mode', async () => {
@@ -288,7 +290,7 @@ describe('searchWithFallback — parallel', () => {
 
     try {
       await searchWithFallback({ query: 'free-default', count: 2 });
-      expect(searchDuckDuckGo).toHaveBeenCalled();
+      expect(searchExaKeyless).toHaveBeenCalled();
       expect(searchExa).not.toHaveBeenCalled();
     } finally {
       if (previousApiKey === undefined) delete process.env.EXA_API_KEY;
@@ -388,8 +390,7 @@ describe('searchWithFallback — parallel', () => {
     process.env.EXA_API_KEY = 'test-key';
     infrastructureState.config.searchProviderMode = 'quality_escalation';
     infrastructureState.config.paidEngineOrder = ['exa'];
-    (searchDuckDuckGo as any).mockResolvedValue([]);
-    (searchSogou as any).mockResolvedValue([]);
+    (searchExaKeyless as any).mockResolvedValue([]);
     (searchExa as any).mockResolvedValue(makeResults(2, 'exa'));
 
     try {
@@ -397,8 +398,7 @@ describe('searchWithFallback — parallel', () => {
         query: 'quality-escalation',
         count: 2,
       });
-      expect(searchDuckDuckGo).toHaveBeenCalled();
-      expect(searchSogou).toHaveBeenCalled();
+      expect(searchExaKeyless).toHaveBeenCalled();
       expect(searchExa).toHaveBeenCalled();
       expect(result.meta.execution?.phases_completed).toEqual(['free', 'optional']);
     } finally {
@@ -494,8 +494,7 @@ describe('searchWithFallback — parallel', () => {
       'provider failed',
       { retryable: false, suggestion: 'retry later' },
     );
-    (searchDuckDuckGo as any).mockRejectedValue(failure);
-    (searchSogou as any).mockRejectedValue(failure);
+    (searchExaKeyless as any).mockRejectedValue(failure);
 
     const response = await searchWithFallback({ query: 'uncacheable failure' });
     expect(response.results).toEqual([]);
@@ -1087,9 +1086,9 @@ describe('searchWithFallback — parallel', () => {
   });
 
   it('resolves one bilingual request context for response and providers', async () => {
-    const res = await searchWithFallback({ query: '中文' });
+    const res = await searchWithFallback({ query: '中文', engines: ['wikipedia'] });
     expect(res.detected_language).toBe('zh');
-    expect(vi.mocked(searchDuckDuckGo).mock.calls[0][2]?.requestContext)
+    expect(vi.mocked(searchWikipedia).mock.calls[0][2]?.requestContext)
       .toEqual({
         language: 'zh',
         region: 'cn-zh',
@@ -1252,10 +1251,9 @@ describe('searchWithFallback — waterfall', () => {
       expandQueries: false,
     });
 
-    expect(searchDuckDuckGo).toHaveBeenCalled();
-    expect(searchSogou).toHaveBeenCalled();
-    expect(searchBing).not.toHaveBeenCalled();
-    expect(searchBaidu).not.toHaveBeenCalled();
+    expect(searchExaKeyless).toHaveBeenCalled();
+    expect(searchDuckDuckGo).not.toHaveBeenCalled();
+    expect(searchSogou).not.toHaveBeenCalled();
     expect(result.meta.execution?.early_stop).toBe(true);
     expect(result.meta.execution?.stop_reason).toBe('quality_gate_satisfied');
   });
@@ -1286,13 +1284,12 @@ describe('searchWithFallback — waterfall', () => {
 
     const result = await searchWithFallback({
       query: 'semantic-waterfall-phases',
-      engines: ['duckduckgo', 'sogou', 'wikipedia'],
+      engines: ['exa_keyless', 'wikipedia'],
       waterfall: true,
       expandQueries: false,
     });
 
-    expect(searchDuckDuckGo).toHaveBeenCalled();
-    expect(searchSogou).toHaveBeenCalled();
+    expect(searchExaKeyless).toHaveBeenCalled();
     expect(searchWikipedia).toHaveBeenCalled();
     expect(semanticDedup).toHaveBeenCalledTimes(2);
     expect(result.meta.execution?.phases_completed).toEqual(['1a', '1c']);
@@ -1307,15 +1304,11 @@ describe('searchWithFallback — waterfall', () => {
     try {
       const result = await searchWithFallback({
         query: 'semantic-expansion-gate',
-        engines: ['duckduckgo', 'sogou'],
+        engines: ['exa_keyless'],
         waterfall: true,
       });
 
-      expect(searchDuckDuckGo).not.toHaveBeenCalledWith(
-        'alternative-query',
-        expect.any(Number),
-      );
-      expect(searchSogou).not.toHaveBeenCalledWith(
+      expect(searchExaKeyless).not.toHaveBeenCalledWith(
         'alternative-query',
         expect.any(Number),
       );

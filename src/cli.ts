@@ -159,7 +159,7 @@ async function main(): Promise<void> {
     const results = await searchWithFallback({
       query: args.query,
       count: args.count || 10,
-      engines: args.engines || ['duckduckgo', 'sogou'],
+      engines: args.engines || ['exa_keyless'],
     });
 
     if (args.json) {

@@ -80,7 +80,14 @@
     "self-hosted",
     "claude",
     "cursor",
-    "codex"
+    "codex",
+    "中文搜索",
+    "免费搜索",
+    "AI搜索",
+    "网页搜索",
+    "无需API",
+    "零成本",
+    "多引擎搜索"
   ],
   "scripts": {
     "build": "node scripts/build.mjs --clean && tsc && node scripts/build.mjs",

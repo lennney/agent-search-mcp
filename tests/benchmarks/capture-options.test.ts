@@ -89,7 +89,7 @@ describe('benchmark capture options', () => {
   it('uses the live registry as the benchmark inventory authority', () => {
     const registry = deriveCaptureRegistry(engines);
     expect(registry.allEngines).toHaveLength(17);
-    expect(registry.freeEngines).toHaveLength(9);
+    expect(registry.freeEngines).toHaveLength(10);
     expect(Object.keys(registry.optionalCredentialEnvironment)).toHaveLength(8);
   });
 });

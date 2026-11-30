@@ -33,7 +33,11 @@ def _get_model(model_name: str):
         from model2vec import StaticModel
 
         _model = StaticModel.from_pretrained(model_name)
-        print(f"Model {model_name} loaded (dim={_model.dim}).", file=sys.stderr, flush=True)
+        print(
+            f"Model {model_name} loaded (dim={_model.dim}).",
+            file=sys.stderr,
+            flush=True,
+        )
     return _model
 
 

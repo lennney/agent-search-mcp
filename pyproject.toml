@@ -4,6 +4,10 @@ version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = ["model2vec>=0.8.0", "numpy>=1.24"]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[project.optional-dependencies]
+dev = []
+
+# 此 pyproject 仅用于锁定 Python 桥（semantic_bridge.py）的依赖版本。
+# 桥是 TS 通过 subprocess 直接调用的脚本，不是可安装包。
+[tool.uv]
+package = false

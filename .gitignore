@@ -17,3 +17,5 @@ benchmarks/fixtures/live-latest.json
 .codegraph/
 .dev-harness/
 .goal-harness/
+.venv/
+uv.lock
