@@ -27,6 +27,8 @@ describe('provider catalog', () => {
       'mojeek',
       'wiby',
       'exa_keyless',
+      'keenable_keyless',
+      'firecrawl_keyless',
     ]);
     expect(paidEngines).toEqual([
       'brave',
@@ -56,13 +58,15 @@ describe('provider catalog', () => {
       exa: 0.92,
       keenable: 0.9,
       exa_keyless: 0.94,
+      keenable_keyless: 0.92,
+      firecrawl_keyless: 0.9,
       youcom: 0.91,
       tencent_wsa: 0.9,
       bocha: 0.9,
       serper: 0.9,
     });
     expect(WATERFALL_PHASES).toEqual({
-      phase1a: ['exa_keyless'],
+      phase1a: ['exa_keyless', 'keenable_keyless', 'firecrawl_keyless'],
       phase1b: ['bing', 'baidu'],
       phase1c: ['duckduckgo', 'sogou', 'wikipedia', 'startpage', 'yandex', 'mojeek', 'wiby'],
     });

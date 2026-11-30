@@ -62,6 +62,8 @@ vi.mock('../../src/engines/sogou.js', () => ({ searchSogou: vi.fn() }));
 vi.mock('../../src/engines/bing.js', () => ({ searchBing: vi.fn() }));
 vi.mock('../../src/engines/baidu.js', () => ({ searchBaidu: vi.fn() }));
 vi.mock('../../src/engines/exa-keyless.js', () => ({ searchExaKeyless: vi.fn() }));
+vi.mock('../../src/engines/keenable-keyless.js', () => ({ searchKeenableKeyless: vi.fn() }));
+vi.mock('../../src/engines/firecrawl-keyless.js', () => ({ searchFirecrawlKeyless: vi.fn() }));
 vi.mock('../../src/engines/brave.js', () => ({
   BraveProvider: vi.fn(() => ({ search: vi.fn() })),
 }));
@@ -181,6 +183,8 @@ import { searchSogou } from '../../src/engines/sogou.js';
 import { searchBing } from '../../src/engines/bing.js';
 import { searchBaidu } from '../../src/engines/baidu.js';
 import { searchExaKeyless } from '../../src/engines/exa-keyless.js';
+import { searchKeenableKeyless } from '../../src/engines/keenable-keyless.js';
+import { searchFirecrawlKeyless } from '../../src/engines/firecrawl-keyless.js';
 import { searchWikipedia } from '../../src/engines/wikipedia.js';
 import { searchStartpage } from '../../src/engines/startpage.js';
 import { searchYandex } from '../../src/engines/yandex.js';
@@ -270,6 +274,8 @@ describe('searchWithFallback — parallel', () => {
     (searchBing as any).mockResolvedValue(makeResults(3, 'bing'));
     (searchBaidu as any).mockResolvedValue(makeResults(3, 'baidu'));
     (searchExaKeyless as any).mockResolvedValue(makeResults(3, 'exa'));
+    (searchKeenableKeyless as any).mockResolvedValue(makeResults(2, 'keenable'));
+    (searchFirecrawlKeyless as any).mockResolvedValue(makeResults(2, 'firecrawl'));
     (searchTencentWsa as any).mockResolvedValue(makeResults(3, 'tencent_wsa'));
     (searchBocha as any).mockResolvedValue(makeResults(3, 'bocha'));
     (searchSerper as any).mockResolvedValue(makeResults(3, 'serper'));
@@ -280,6 +286,8 @@ describe('searchWithFallback — parallel', () => {
     expect(res.query).toBe('hello');
     expect(res.meta.total).toBeGreaterThan(0);
     expect(searchExaKeyless).toHaveBeenCalled();
+    expect(searchKeenableKeyless).toHaveBeenCalled();
+    expect(searchFirecrawlKeyless).toHaveBeenCalled();
   });
 
   it('does not spend paid credentials in the default free_first mode', async () => {
@@ -290,7 +298,9 @@ describe('searchWithFallback — parallel', () => {
 
     try {
       await searchWithFallback({ query: 'free-default', count: 2 });
+      // The first keyless engine satisfies the quality gate, so later ones stay idle.
       expect(searchExaKeyless).toHaveBeenCalled();
+      expect(searchExa).not.toHaveBeenCalled();
       expect(searchExa).not.toHaveBeenCalled();
     } finally {
       if (previousApiKey === undefined) delete process.env.EXA_API_KEY;
@@ -376,6 +386,7 @@ describe('searchWithFallback — parallel', () => {
           expect(searchSogou).toHaveBeenCalled();
           expect(searchDuckDuckGo).not.toHaveBeenCalled();
         } else {
+          // Early stop after the first keyless engine satisfies the gate.
           expect(searchExaKeyless).toHaveBeenCalled();
         }
       }
@@ -391,6 +402,8 @@ describe('searchWithFallback — parallel', () => {
     infrastructureState.config.searchProviderMode = 'quality_escalation';
     infrastructureState.config.paidEngineOrder = ['exa'];
     (searchExaKeyless as any).mockResolvedValue([]);
+    (searchKeenableKeyless as any).mockResolvedValue([]);
+    (searchFirecrawlKeyless as any).mockResolvedValue([]);
     (searchExa as any).mockResolvedValue(makeResults(2, 'exa'));
 
     try {
@@ -399,6 +412,8 @@ describe('searchWithFallback — parallel', () => {
         count: 2,
       });
       expect(searchExaKeyless).toHaveBeenCalled();
+      expect(searchKeenableKeyless).toHaveBeenCalled();
+      expect(searchFirecrawlKeyless).toHaveBeenCalled();
       expect(searchExa).toHaveBeenCalled();
       expect(result.meta.execution?.phases_completed).toEqual(['free', 'optional']);
     } finally {
@@ -495,6 +510,8 @@ describe('searchWithFallback — parallel', () => {
       { retryable: false, suggestion: 'retry later' },
     );
     (searchExaKeyless as any).mockRejectedValue(failure);
+    (searchKeenableKeyless as any).mockRejectedValue(failure);
+    (searchFirecrawlKeyless as any).mockRejectedValue(failure);
 
     const response = await searchWithFallback({ query: 'uncacheable failure' });
     expect(response.results).toEqual([]);
@@ -1252,6 +1269,8 @@ describe('searchWithFallback — waterfall', () => {
     });
 
     expect(searchExaKeyless).toHaveBeenCalled();
+    expect(searchKeenableKeyless).toHaveBeenCalled();
+    expect(searchFirecrawlKeyless).toHaveBeenCalled();
     expect(searchDuckDuckGo).not.toHaveBeenCalled();
     expect(searchSogou).not.toHaveBeenCalled();
     expect(result.meta.execution?.early_stop).toBe(true);

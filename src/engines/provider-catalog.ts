@@ -101,6 +101,20 @@ export const providerCatalog = {
     waterfallPhase: 'phase1a',
     strengths: { en: 'Official MCP endpoint, no key required', zh: '官方 MCP 接口，无需 key' },
   },
+  keenable_keyless: {
+    id: 'keenable_keyless', name: 'Keenable (no key)', access: 'zero-key', isFree: true,
+    languages: ['en', 'zh', 'auto'], family: 'keenable', weight: 0.92,
+    credentialEnvironment: undefined,
+    waterfallPhase: 'phase1a',
+    strengths: { en: 'Public search endpoint, no key required', zh: '公开搜索接口，无需 key' },
+  },
+  firecrawl_keyless: {
+    id: 'firecrawl_keyless', name: 'Firecrawl (no key)', access: 'zero-key', isFree: true,
+    languages: ['en', 'zh', 'auto'], family: 'firecrawl', weight: 0.9,
+    credentialEnvironment: undefined,
+    waterfallPhase: 'phase1a',
+    strengths: { en: 'Cloud search API, no key required', zh: '云端搜索 API，无需 key' },
+  },
   youcom: {
     id: 'youcom', name: 'You.com Search', access: 'optional-api', isFree: false,
     languages: ['en', 'zh'], family: 'youcom', weight: 0.91,

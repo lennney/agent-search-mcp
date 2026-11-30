@@ -33,11 +33,16 @@ anti-bot surface is involved. It is now the default engine.
 - feat: Add the `exa_keyless` engine, calling `https://mcp.exa.ai/mcp` with
   `web_search_exa` and parsing the `---`-separated title/URL/highlights blocks.
   Both plain JSON and SSE transports are supported.
-- feat: Register it as a zero-key provider in the `exa` family, weight 0.94.
-- change: The default engine list is now `exa_keyless`. HTML engines stay
-  selectable through `--engines` and the MCP `engines` input.
-- change: Waterfall phases are now 1a `exa_keyless`, 1b `bing`/`baidu`, and 1c
-  the remaining zero-key HTML engines.
+- feat: Add `keenable_keyless` (`api.keenable.ai/v1/search/public`) and
+  `firecrawl_keyless` (`api.firecrawl.dev/v2/search`) as fallbacks. Both are
+  public no-key JSON endpoints.
+- feat: Register all three as zero-key providers, weights 0.94 / 0.92 / 0.90.
+- change: The default engine list is now all three keyless endpoints, ordered
+  Exa, Keenable, Firecrawl. Measured latency on the same queries was 0.3s, 0.5s
+  and 2.5s with comparable result quality, so speed sets the order.
+- change: Waterfall phase 1a holds the three keyless endpoints, 1b `bing`/`baidu`,
+  and 1c the remaining zero-key HTML engines. HTML engines stay selectable
+  through `--engines` and the MCP `engines` input.
 
 ## v3.2.1 (2026-08-10)
 

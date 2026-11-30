@@ -288,7 +288,7 @@ function getDefaultProviderPlan(runtime: SearchRuntime, waterfall: boolean) {
         WATERFALL_PHASES.phase1b,
         WATERFALL_PHASES.phase1c,
       ]
-      : [['exa_keyless']],
+      : [['exa_keyless', 'keenable_keyless', 'firecrawl_keyless']],
     paidEngines: normalizePaidEngineOrder(runtime.config.paidEngineOrder),
     hasCredential: hasApiKey,
   });
