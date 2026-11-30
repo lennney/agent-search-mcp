@@ -650,6 +650,59 @@ describe('searchWithFallback — parallel', () => {
     });
   });
 
+  it('falls back from Exa to Keenable when the keyless Exa endpoint fails', async () => {
+    (searchExaKeyless as any).mockRejectedValue(new EngineAdapterError(
+      'upstream_5xx',
+      'Exa keyless endpoint unavailable',
+      { retryable: true, suggestion: 'Retry later' },
+    ));
+
+    const result = await searchWithFallback({
+      query: 'keyless fallback',
+      count: 5,
+      engines: ['exa_keyless', 'keenable_keyless', 'firecrawl_keyless'],
+    });
+
+    expect(searchKeenableKeyless).toHaveBeenCalled();
+    expect(result.results.length).toBeGreaterThan(0);
+    expect(result.partialFailures).toEqual(expect.arrayContaining([
+      expect.objectContaining({ engine: 'exa_keyless' }),
+    ]));
+  });
+
+  it('falls back to Firecrawl when both Exa and Keenable fail', async () => {
+    (searchExaKeyless as any).mockRejectedValue(new Error('exa down'));
+    (searchKeenableKeyless as any).mockRejectedValue(new Error('keenable down'));
+
+    const result = await searchWithFallback({
+      query: 'second keyless fallback',
+      count: 5,
+      engines: ['exa_keyless', 'keenable_keyless', 'firecrawl_keyless'],
+    });
+
+    expect(searchFirecrawlKeyless).toHaveBeenCalled();
+    expect(result.results.length).toBeGreaterThan(0);
+  });
+
+  it('reports every keyless engine when all three fail', async () => {
+    (searchExaKeyless as any).mockRejectedValue(new Error('exa down'));
+    (searchKeenableKeyless as any).mockRejectedValue(new Error('keenable down'));
+    (searchFirecrawlKeyless as any).mockRejectedValue(new Error('firecrawl down'));
+
+    const result = await searchWithFallback({
+      query: 'all keyless down',
+      count: 5,
+      engines: ['exa_keyless', 'keenable_keyless', 'firecrawl_keyless'],
+    });
+
+    expect(result.results).toEqual([]);
+    expect(result.partialFailures).toEqual(expect.arrayContaining([
+      expect.objectContaining({ engine: 'exa_keyless' }),
+      expect.objectContaining({ engine: 'keenable_keyless' }),
+      expect.objectContaining({ engine: 'firecrawl_keyless' }),
+    ]));
+  });
+
   it('preserves a zero-key anti-bot challenge as its own failure type', async () => {
     (searchSogou as any).mockRejectedValue(new EngineAdapterError(
       'bot_challenge',
