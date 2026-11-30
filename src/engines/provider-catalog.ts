@@ -13,13 +13,13 @@ export type WaterfallPhase = 'phase1a' | 'phase1b' | 'phase1c';
 export const providerCatalog = {
   duckduckgo: {
     id: 'duckduckgo', name: 'DuckDuckGo', access: 'zero-key', isFree: true,
-    languages: ['en'], family: 'bing', weight: 0.85, waterfallPhase: 'phase1a',
+    languages: ['en'], family: 'bing', weight: 0.85, waterfallPhase: 'phase1c',
     credentialEnvironment: undefined,
     strengths: { en: 'General Web Search', zh: '通用网页搜索' },
   },
   sogou: {
     id: 'sogou', name: 'Sogou Search', access: 'zero-key', isFree: true,
-    languages: ['zh'], family: 'sogou', weight: 0.8, waterfallPhase: 'phase1a',
+    languages: ['zh'], family: 'sogou', weight: 0.8, waterfallPhase: 'phase1c',
     credentialEnvironment: undefined,
     strengths: { en: 'Chinese Web Search', zh: '中文网页搜索' },
   },
@@ -93,6 +93,27 @@ export const providerCatalog = {
     credentialEnvironment: 'KEENABLE_API_KEY',
     waterfallPhase: undefined,
     strengths: { en: 'Optional independent agent-oriented Search', zh: '可选独立 Agent 导向搜索' },
+  },
+  exa_keyless: {
+    id: 'exa_keyless', name: 'Exa (no key)', access: 'zero-key', isFree: true,
+    languages: ['en', 'zh', 'auto'], family: 'exa', weight: 0.94,
+    credentialEnvironment: undefined,
+    waterfallPhase: 'phase1a',
+    strengths: { en: 'Official MCP endpoint, no key required', zh: '官方 MCP 接口，无需 key' },
+  },
+  keenable_keyless: {
+    id: 'keenable_keyless', name: 'Keenable (no key)', access: 'zero-key', isFree: true,
+    languages: ['en', 'zh', 'auto'], family: 'keenable', weight: 0.92,
+    credentialEnvironment: undefined,
+    waterfallPhase: 'phase1a',
+    strengths: { en: 'Public search endpoint, no key required', zh: '公开搜索接口，无需 key' },
+  },
+  firecrawl_keyless: {
+    id: 'firecrawl_keyless', name: 'Firecrawl (no key)', access: 'zero-key', isFree: true,
+    languages: ['en', 'zh', 'auto'], family: 'firecrawl', weight: 0.9,
+    credentialEnvironment: undefined,
+    waterfallPhase: 'phase1a',
+    strengths: { en: 'Cloud search API, no key required', zh: '云端搜索 API，无需 key' },
   },
   youcom: {
     id: 'youcom', name: 'You.com Search', access: 'optional-api', isFree: false,

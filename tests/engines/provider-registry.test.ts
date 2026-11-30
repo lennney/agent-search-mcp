@@ -26,6 +26,9 @@ describe('provider catalog', () => {
       'yandex',
       'mojeek',
       'wiby',
+      'exa_keyless',
+      'keenable_keyless',
+      'firecrawl_keyless',
     ]);
     expect(paidEngines).toEqual([
       'brave',
@@ -39,7 +42,7 @@ describe('provider catalog', () => {
     ]);
   });
 
-  it('owns the unchanged weights and waterfall phases', () => {
+  it('owns the engine weights and waterfall phases', () => {
     expect(ENGINE_WEIGHTS).toEqual({
       duckduckgo: 0.85,
       sogou: 0.8,
@@ -54,15 +57,18 @@ describe('provider catalog', () => {
       tavily: 0.9,
       exa: 0.92,
       keenable: 0.9,
+      exa_keyless: 0.94,
+      keenable_keyless: 0.92,
+      firecrawl_keyless: 0.9,
       youcom: 0.91,
       tencent_wsa: 0.9,
       bocha: 0.9,
       serper: 0.9,
     });
     expect(WATERFALL_PHASES).toEqual({
-      phase1a: ['duckduckgo', 'sogou'],
+      phase1a: ['exa_keyless', 'keenable_keyless', 'firecrawl_keyless'],
       phase1b: ['bing', 'baidu'],
-      phase1c: ['wikipedia', 'startpage', 'yandex', 'mojeek', 'wiby'],
+      phase1c: ['duckduckgo', 'sogou', 'wikipedia', 'startpage', 'yandex', 'mojeek', 'wiby'],
     });
   });
 

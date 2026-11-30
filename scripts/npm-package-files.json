@@ -2,8 +2,6 @@
   "CHANGELOG.md",
   "LICENSE",
   "README.md",
-  "skills/agent-search/SKILL.md",
-  "skills/agent-search/agents/openai.yaml",
   "dist/aggregation/chinese-optimizer.js",
   "dist/aggregation/dedup.js",
   "dist/aggregation/enricher.js",
@@ -27,10 +25,13 @@
   "dist/engines/duckduckgo-web.js",
   "dist/engines/duckduckgo.js",
   "dist/engines/engine-error.js",
+  "dist/engines/exa-keyless.js",
   "dist/engines/exa.js",
+  "dist/engines/firecrawl-keyless.js",
   "dist/engines/html-search.js",
   "dist/engines/index.js",
   "dist/engines/json-search-api.js",
+  "dist/engines/keenable-keyless.js",
   "dist/engines/keenable.js",
   "dist/engines/mojeek.js",
   "dist/engines/provider-catalog.js",
@@ -84,5 +85,7 @@
   "dist/tools/search-output.js",
   "dist/tools/search-with-synthesis.js",
   "dist/types.js",
-  "package.json"
+  "package.json",
+  "skills/agent-search/SKILL.md",
+  "skills/agent-search/agents/openai.yaml"
 ]

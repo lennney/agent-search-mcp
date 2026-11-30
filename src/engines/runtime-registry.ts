@@ -6,6 +6,9 @@ import { BraveProvider } from './brave.js';
 import { searchDuckDuckGo } from './duckduckgo.js';
 import { searchExa } from './exa.js';
 import { KeenableProvider } from './keenable.js';
+import { searchExaKeyless } from './exa-keyless.js';
+import { searchFirecrawlKeyless } from './firecrawl-keyless.js';
+import { searchKeenableKeyless } from './keenable-keyless.js';
 import { searchMojeek } from './mojeek.js';
 import {
   SEARCH_PROVIDERS,
@@ -53,6 +56,24 @@ const providerExecutors = {
     throwOnError: options?.throwOnError,
   }),
   keenable: (query, count, options) => new KeenableProvider().search(query, count, options),
+  exa_keyless: (query, count, options) => searchExaKeyless({
+    query,
+    count,
+    signal: options?.signal,
+    throwOnError: options?.throwOnError,
+  }),
+  keenable_keyless: (query, count, options) => searchKeenableKeyless({
+    query,
+    count,
+    signal: options?.signal,
+    throwOnError: options?.throwOnError,
+  }),
+  firecrawl_keyless: (query, count, options) => searchFirecrawlKeyless({
+    query,
+    count,
+    signal: options?.signal,
+    throwOnError: options?.throwOnError,
+  }),
   youcom: searchYouCom,
   tencent_wsa: searchTencentWsa,
   bocha: searchBocha,

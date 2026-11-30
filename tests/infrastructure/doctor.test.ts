@@ -216,7 +216,7 @@ describe('search configuration doctor', () => {
     const report = createDoctorReport({
       environment: {
         DENIED_ENGINES:
-          'duckduckgo,sogou,bing,baidu,wikipedia,startpage,yandex,mojeek,wiby',
+          'duckduckgo,sogou,bing,baidu,wikipedia,startpage,yandex,mojeek,wiby,exa_keyless,keenable_keyless,firecrawl_keyless',
       },
       nodeVersion: '20.0.0',
       platform: 'linux',

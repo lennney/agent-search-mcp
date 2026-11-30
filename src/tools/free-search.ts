@@ -288,7 +288,7 @@ function getDefaultProviderPlan(runtime: SearchRuntime, waterfall: boolean) {
         WATERFALL_PHASES.phase1b,
         WATERFALL_PHASES.phase1c,
       ]
-      : [['duckduckgo', 'sogou']],
+      : [['exa_keyless', 'keenable_keyless', 'firecrawl_keyless']],
     paidEngines: normalizePaidEngineOrder(runtime.config.paidEngineOrder),
     hasCredential: hasApiKey,
   });
@@ -1436,7 +1436,7 @@ export function setupFreeSearchTool(
           .min(1)
           .optional()
           .describe('Search engines to use. Omit to let SEARCH_PROVIDER_MODE / PAID_ENGINE_ORDER decide ' +
-            '(paid_first tries the first credentialed paid engine first, then duckduckgo + sogou). ' +
+            '(paid_first tries the first credentialed paid engine first, then exa_keyless). ' +
             'Free engines work without API keys. ' +
             'Optional API engines require their corresponding environment-variable credentials. ' +
             'For Chinese results, include sogou or baidu.'),

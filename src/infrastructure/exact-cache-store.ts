@@ -147,7 +147,7 @@ export class FileExactCacheStore implements ExactCacheStore {
         return;
       }
       renameSync(tempPath, path);
-      this.evict(Date.now());
+      this.evict(Date.now(), path);
     } catch (error) {
       this.removeFile(tempPath);
       logger.warn(
@@ -184,7 +184,7 @@ export class FileExactCacheStore implements ExactCacheStore {
     }
   }
 
-  private evict(now: number): void {
+  private evict(now: number, protectedPath?: string): void {
     const candidates = this.cacheFiles()
       .map(path => {
         try {
@@ -210,9 +210,14 @@ export class FileExactCacheStore implements ExactCacheStore {
         if (index >= 0) candidates.splice(index, 1);
       }
     }
-    while (candidates.length > this.options.maxSize) {
-      const oldest = candidates.shift();
-      if (oldest) this.removeFile(oldest.path);
+    // 刚写入的 key 不参与本次驱逐（紧时序下新文件 mtime 可能与旧文件
+    // 相同，排序不稳定会误删刚写入的条目）。
+    const removable = protectedPath
+      ? candidates.filter(c => c.path !== protectedPath)
+      : candidates;
+    const toRemove = Math.max(0, candidates.length - this.options.maxSize);
+    for (const target of removable.slice(0, toRemove)) {
+      this.removeFile(target.path);
     }
   }
 
