@@ -169,7 +169,7 @@ jobs:
         id: check
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          if npm view "${{ github.event.repository.name }}" "$VERSION" &>/dev/null; then
+          if npm view "${{ github.event.repository.name }}@$VERSION" version &>/dev/null; then
             echo "already_published=true" >> $GITHUB_OUTPUT
             echo "Version $VERSION already exists on npm, skipping publish."
           else
