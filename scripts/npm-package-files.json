@@ -35,6 +35,7 @@
   "dist/engines/keenable.js",
   "dist/engines/mojeek.js",
   "dist/engines/provider-catalog.js",
+  "dist/engines/purili.js",
   "dist/engines/request-profiles.js",
   "dist/engines/runtime-registry.js",
   "dist/engines/search-request-context.js",

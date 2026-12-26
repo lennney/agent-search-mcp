@@ -178,7 +178,7 @@ commit。[2026-08-10 增量调研](./docs/research/2026-08-10-competitive-landsc
 <!-- BEGIN GENERATED CAPABILITY MATRIX -->
 ## 搜索引擎
 
-运行时注册了 20 个适配器：12 个零密钥适配器和 8 个可选 API 适配器。
+运行时注册了 21 个适配器：13 个零密钥适配器和 8 个可选 API 适配器。
 
 | 引擎 | 访问方式 | 语言 | 定位 |
 |---|---|---|---|
@@ -191,6 +191,7 @@ commit。[2026-08-10 增量调研](./docs/research/2026-08-10-competitive-landsc
 | Yandex | 零密钥 | ru, en, auto | 俄语及国际网页搜索 |
 | Mojeek | 零密钥 | en, auto | 独立隐私导向索引 |
 | Wiby | 零密钥 | en | 独立小型网页索引 |
+| Purili | 零密钥 | en, auto | 独立网页搜索（显式选择） |
 | Brave Search | `BRAVE_API_KEY` | en, zh | 可选商业网页搜索 |
 | Tavily Search | `TAVILY_API_KEY` | en, zh | 可选 Agent 导向搜索 |
 | Exa Search | `EXA_API_KEY` | en, zh | 可选神经语义搜索 |
@@ -228,6 +229,8 @@ commit。[2026-08-10 增量调研](./docs/research/2026-08-10-competitive-landsc
 | `SEARCH_BUDGET_MAX_RESULTS` | 100 | 接纳原始结果数量预算 |
 | `EVIDENCE_BUDGET_CHARS` | 1200 | 证据字符预算 |
 <!-- END GENERATED CAPABILITY MATRIX -->
+
+Purili 使用[公开搜索 API](https://puri.li/developer/documentation)，仅在显式选择时启用。搜索请求中设置 `engines: ["purili"]`，或运行 `fasm search "your query" --engines purili`。默认瀑布搜索不调用该引擎。
 
 `search_with_synthesis` 与主搜索工具复用同一份 canonical `structuredContent`
 证据包，并额外提供 `prompt_hint`；文本通道只保留紧凑兼容视图。执行元数据区分计划

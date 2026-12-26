@@ -66,6 +66,14 @@ export const providerCatalog = {
     credentialEnvironment: undefined,
     strengths: { en: 'Independent small-Web index', zh: '独立小型网页索引' },
   },
+  purili: {
+    id: 'purili', name: 'Purili', access: 'zero-key', isFree: true,
+    languages: ['en', 'auto'], family: 'purili', weight: 0.8,
+    // Public developer preview: only use when explicitly selected.
+    waterfallPhase: undefined,
+    credentialEnvironment: undefined,
+    strengths: { en: 'Independent Web Search (explicit selection)', zh: '独立网页搜索（显式选择）' },
+  },
   brave: {
     id: 'brave', name: 'Brave Search', access: 'optional-api', isFree: false,
     languages: ['en', 'zh'], family: 'brave', weight: 0.95,
