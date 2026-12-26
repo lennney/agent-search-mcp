@@ -396,3 +396,66 @@ describe('HealthTracker', () => {
     }
   });
 });
+
+describe('Purili official search API', () => {
+  it('uses a single bounded page and filters malformed or unsafe results', async () => {
+    const fetchMock = vi.fn(async (_url: string, _init: RequestInit) => new Response(JSON.stringify({
+      results: [
+        null,
+        { url: 'javascript:alert(1)', title: 'Unsafe' },
+        { url: 'https://example.org/no-title' },
+        { url: 'https://example.org/a', title: 'Alice &amp; Bob', description: 'Public page' },
+        { url: 'https://example.org/b', title: 'Second page' },
+      ],
+      hasNext: true,
+    })));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const { searchPurili } = await import('../src/engines/purili.js');
+      await expect(searchPurili('A & B', 1, { throwOnError: true })).resolves.toEqual([{
+        title: 'Alice & Bob', url: 'https://example.org/a', snippet: 'Public page',
+        source: 'example.org', engines: ['purili'],
+      }]);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock.mock.calls[0][0]).toBe('https://puri.li/api/search');
+      expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).toEqual({
+        q: 'A & B', page: 1, exact: false,
+      });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('does not retry a public upstream 503 or rate limit', async () => {
+    const { searchPurili } = await import('../src/engines/purili.js');
+    for (const status of [503, 429]) {
+      const fetchMock = vi.fn(async () => new Response('', {
+        status, headers: { 'Retry-After': '60' },
+      }));
+      vi.stubGlobal('fetch', fetchMock);
+      try {
+        await expect(searchPurili('query', 3, { throwOnError: true }))
+          .rejects.toMatchObject({ retryable: false });
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    }
+  });
+
+  it('handles malformed response and honors cancellation', async () => {
+    const { searchPurili } = await import('../src/engines/purili.js');
+    const fetchMock = vi.fn(async () => new Response('{}'));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      await expect(searchPurili('query', 3)).resolves.toEqual([]);
+      const controller = new AbortController();
+      controller.abort();
+      await expect(searchPurili('query', 3, { signal: controller.signal }))
+        .rejects.toMatchObject({ name: 'AbortError' });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});

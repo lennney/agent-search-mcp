@@ -189,7 +189,7 @@ contains the architecture-specific evidence.
 <!-- BEGIN GENERATED CAPABILITY MATRIX -->
 ## Engines
 
-The runtime registers 20 adapters: 12 zero-key adapters and 8 optional API adapters.
+The runtime registers 21 adapters: 13 zero-key adapters and 8 optional API adapters.
 
 | Engine | Access | Languages | Role |
 |---|---|---|---|
@@ -202,6 +202,7 @@ The runtime registers 20 adapters: 12 zero-key adapters and 8 optional API adapt
 | Yandex | Zero-key | ru, en, auto | Russian and international Web Search |
 | Mojeek | Zero-key | en, auto | Independent privacy-oriented index |
 | Wiby | Zero-key | en | Independent small-Web index |
+| Purili | Zero-key | en, auto | Independent Web Search (explicit selection) |
 | Brave Search | `BRAVE_API_KEY` | en, zh | Optional commercial Web Search |
 | Tavily Search | `TAVILY_API_KEY` | en, zh | Optional agent-oriented Search |
 | Exa Search | `EXA_API_KEY` | en, zh | Optional neural Search |
@@ -239,6 +240,8 @@ The runtime registers 20 adapters: 12 zero-key adapters and 8 optional API adapt
 | `SEARCH_BUDGET_MAX_RESULTS` | 100 | Admitted raw-result budget |
 | `EVIDENCE_BUDGET_CHARS` | 1200 | Evidence-character budget |
 <!-- END GENERATED CAPABILITY MATRIX -->
+
+Purili uses the [public search API](https://puri.li/developer/documentation) and is opt-in. Select `engines: ["purili"]` in a search request or run `fasm search "your query" --engines purili`. It is not part of the default waterfall.
 
 `search_with_synthesis` uses the same canonical `structuredContent` evidence
 packet as the primary search tools and adds `prompt_hint`; its text content is

@@ -82,6 +82,8 @@ vi.mock('../../src/engines/startpage.js', () => ({ searchStartpage: vi.fn(async 
 vi.mock('../../src/engines/yandex.js', () => ({ searchYandex: vi.fn(async () => []) }));
 vi.mock('../../src/engines/mojeek.js', () => ({ searchMojeek: vi.fn(async () => []) }));
 vi.mock('../../src/engines/wiby.js', () => ({ searchWiby: vi.fn(async () => []) }));
+vi.mock('../../src/engines/purili.js', () => ({ searchPurili: vi.fn(async () => []) }));
+import { searchPurili } from '../../src/engines/purili.js';
 
 vi.mock('../../src/aggregation/index.js', () => ({
   dedupByProvider: vi.fn((r) => r),
@@ -288,6 +290,23 @@ describe('searchWithFallback — parallel', () => {
     expect(searchExaKeyless).toHaveBeenCalled();
     expect(searchKeenableKeyless).toHaveBeenCalled();
     expect(searchFirecrawlKeyless).toHaveBeenCalled();
+  });
+
+  it('dispatches Purili only when explicitly selected in parallel and waterfall modes', async () => {
+    vi.mocked(searchPurili).mockResolvedValue(makeResults(3, 'purili'));
+    for (const waterfall of [false, true]) {
+      await searchWithFallback({ query: 'default provider plan', waterfall });
+      expect(searchPurili).not.toHaveBeenCalled();
+      const result = await searchWithFallback({
+        query: 'explicit provider plan',
+        engines: ['purili'],
+        waterfall,
+        expandQueries: false,
+      });
+      expect(searchPurili).toHaveBeenCalledTimes(1);
+      expect(result.meta.total).toBeGreaterThan(0);
+      vi.mocked(searchPurili).mockClear();
+    }
   });
 
   it('does not spend paid credentials in the default free_first mode', async () => {

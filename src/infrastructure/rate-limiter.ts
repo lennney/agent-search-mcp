@@ -36,6 +36,7 @@ export class RateLimiter {
     yandex: 600,
     mojeek: 600,
     wiby: 1_500,
+    purili: 1_500,
     // Paid / API-based engines — fast calls
     brave: 400,
     tavily: 300,

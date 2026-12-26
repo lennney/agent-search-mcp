@@ -14,6 +14,7 @@ export { searchStartpage, startpageProvider } from './startpage.js';
 export { searchYandex, yandexProvider } from './yandex.js';
 export { searchMojeek, mojeekProvider } from './mojeek.js';
 export { searchWiby, wibyProvider } from './wiby.js';
+export { searchPurili, puriliProvider } from './purili.js';
 export { searchYouCom, youcomProvider } from './youcom.js';
 export {
   searchTencentWsa,

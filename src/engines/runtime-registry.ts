@@ -23,6 +23,7 @@ import { TavilyProvider } from './tavily.js';
 import { searchTencentWsa } from './tencent-wsa.js';
 import { searchWikipedia } from './wikipedia.js';
 import { searchWiby } from './wiby.js';
+import { searchPurili } from './purili.js';
 import { searchYandex } from './yandex.js';
 import { searchYouCom } from './youcom.js';
 
@@ -46,6 +47,7 @@ const providerExecutors = {
   yandex: searchYandex,
   mojeek: searchMojeek,
   wiby: searchWiby,
+  purili: searchPurili,
   brave: (query, count, options) => new BraveProvider().search(query, count, options),
   tavily: (query, count, options) => new TavilyProvider().search(query, count, options),
   exa: (query, count, options) => searchExa({

@@ -12,6 +12,7 @@ import {
   optionalEngineCredentialEnvironment,
   freeEngines,
   paidEngines,
+  providerCatalog,
 } from '../engines/provider-catalog.js';
 import {
   resolveSearchRequestContext,
@@ -1189,7 +1190,10 @@ async function executeWaterfallSearch(
     },
     {
       label: '1c',
-      engines: selectWaterfallPhase(WATERFALL_PHASES.phase1c, requestedEngines),
+      engines: selectWaterfallPhase([
+        ...WATERFALL_PHASES.phase1c,
+        ...FREE_ENGINES.filter(engine => providerCatalog[engine].waterfallPhase === undefined),
+      ], requestedEngines),
     },
   ];
   const providerStages = requestedEngines === undefined
